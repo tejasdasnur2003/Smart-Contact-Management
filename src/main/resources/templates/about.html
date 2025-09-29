@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <h1>This is about page</h1>
+        <!-- using fragment -->
+        <!--
+        <div class="host-tag"  th:insert="~{base :: parent('one','two')}">
+            <div>This is dynamic content.</div>
+        </div>
+        -->
+
+        <div class="host-tag"  th:replace="~{base :: parent(~{::section})}">
+            <section>This is dynamic content.</section>
+        </div>
+    </body>
+</html>

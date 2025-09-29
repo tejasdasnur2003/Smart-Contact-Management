@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <title>Document</title>
+        <link rel="stylesheet" data-th-href="@{'/css/output.css'}"/>
+        <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    </head>
+    <body>
+        <div class="container">
+        <h1 class="text-2 font-bold">Heading</h1>
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quas cum porro perferendis impedit unde perspiciatis odio accusantium in optio corporis beatae facere expedita ducimus recusandae molestiae, quam esse. Tempore quibusdam minus repudiandae, optio nam fugit eligendi eos officiis esse molestiae illo iste unde veniam mollitia exercitationem? Iusto beatae dolorum quae!</p>
+        <h1>Name:</h1>
+        <h1 data-th-text="${name}"></h1>
+        <h1>LinkedIn-Url:</h1>
+        <a th:href="${url}" target="_blank" rel="noopener noreferrer">click here</a>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    </body>
+</html>
