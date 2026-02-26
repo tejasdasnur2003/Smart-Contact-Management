@@ -1,0 +1,3 @@
+# ignore all jars except app.jar
+*.jar
+!app.jar

@@ -1,0 +1,35 @@
+To Run The Code:
+1)mvn spring-boot:run
+OR
+2)mvn clean spring-boot:run -DskipTests
+clean the project
+Java: Clean Java Language Server Workspace
+
+/*
+
+package com.scm;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SmartContactManagementApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SmartContactManagementApplication.class, args);
+	}
+
+}
+
+
+*/
+IMPORTANT
+ensure that conatainer is running -start the container
+1)enter the command -docker compose build --no-catche
+2)docker compose up
+3)docker ps  //(To Check whether the spring project is running in docker or not. RUN THIS ON THE POWERSHELL)
+
+-docker compose down
+-mvn clean package -DskipTests
+-docker compose build --no-cache
+-docker compose up

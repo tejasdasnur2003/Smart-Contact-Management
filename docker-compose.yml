@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  mysql_db_docker:
+    image: mysql:8.4
+    container_name: mysql_db_docker
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: scm2
+    ports:
+      - "3307:3306"
+    volumes:
+      - scm_mysql_data:/var/lib/mysql
+    networks:
+      - scm_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql_db_docker
+      PMA_USER: root
+      PMA_PASSWORD: password
+    depends_on:
+      - mysql_db_docker
+    networks:
+      - scm_network
+
+  scm_springboot_project:
+    build: .
+    container_name: scm_springboot_project
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql_db_docker
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql_db_docker:3306/scm2
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    networks:
+      - scm_network
+
+volumes:
+  scm_mysql_data:
+
+networks:
+  scm_network:
+    driver: bridge

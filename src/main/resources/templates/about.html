@@ -1,19 +1,24 @@
 <!DOCTYPE html>
-<html>
-    <head>
-
-    </head>
-    <body>
-        <h1>This is about page</h1>
-        <!-- using fragment -->
-        <!--
-        <div class="host-tag"  th:insert="~{base :: parent('one','two')}">
-            <div>This is dynamic content.</div>
-        </div>
-        -->
-
-        <div class="host-tag"  th:replace="~{base :: parent(~{::section})}">
-            <section>This is dynamic content.</section>
-        </div>
-    </body>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+  <head>
+    <title>About Page</title>
+  </head>
+  <body>
+    <div id="content">
+      <h1>Welcome to about page</h1>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur,
+        ratione!
+      </p>
+    </div>
+    <script>
+      console.log("about page");
+    </script>
+    <script>
+      console.log("second about page script");
+    </script>
+  </body>
 </html>

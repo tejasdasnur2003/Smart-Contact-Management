@@ -1,15 +1,24 @@
-<!--
-<div class="parent-fragment" th:fragment="parent(x,y)">
-    <h3>this is Parent Fragment</h3>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas ducimus alias, consequatur id deleniti beatae ullam, quibusdam neque pariatur qui delectus aperiam. Dolore quaerat id voluptas ipsum? Voluptates quibusdam ipsam laborum at. Reprehenderit soluta voluptas similique facilis quam? Iure sed ex sunt eum beatae ipsam in ut sapiente quaerat totam.</p>
-    <h2>value of x is <span th:text="${x}"></span></h2>
-    <h2>value of y is <span th:text="${y}"></span></h2>
-    
-</div>
--->
-<div class="parent-fragment" th:fragment="parent(content)">
-    <h3>this is Parent Fragment</h3>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas ducimus alias, consequatur id deleniti beatae ullam, quibusdam neque pariatur qui delectus aperiam. Dolore quaerat id voluptas ipsum? Voluptates quibusdam ipsam laborum at. Reprehenderit soluta voluptas similique facilis quam? Iure sed ex sunt eum beatae ipsam in ut sapiente quaerat totam.</p>
-    <section th:replace="${content}"></section>
-    
-</div>
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+  <head>
+    <title>About Page</title>
+  </head>
+  <body>
+    <div id="content">
+      <h1>Welcome to about page</h1>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur,
+        ratione!
+      </p>
+    </div>
+    <script>
+      console.log("about page");
+    </script>
+    <script>
+      console.log("second about page script");
+    </script>
+  </body>
+</html>
